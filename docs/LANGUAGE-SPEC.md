@@ -207,7 +207,7 @@ The exact behavior of unsized integer literals, the default inferred integer typ
 | `!=` | Inequality |
 | `<`, `<=` | Less-than comparisons |
 | `>`, `>=` | Greater-than comparisons |
-| `<- ` | Assignment token is written without the space: `<-` |
+| `<-` | Assignment to an existing mutable variable |
 | `and` / `y` | Logical conjunction |
 | `or` / `o` | Logical disjunction |
 | `not` / `no` | Logical negation |
