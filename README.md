@@ -54,7 +54,7 @@ Nothing should be described as implemented until it exists, is tested, and has d
 12. Hardware, embedded, firmware, and kernel-facing capabilities.
 13. Optimization, security review, conformance tests, and documentation.
 
-Read the [DUAL Core Language Specification](docs/LANGUAGE-SPEC.md) for the central working rules. Also see [design principles](docs/DUAL-DESIGN.md), [initial syntax subset](docs/SYNTAX.md), [compiler architecture](docs/ARCHITECTURE.md), and [roadmap](docs/ROADMAP.md).
+Read the [DUAL Core Language Specification](docs/LANGUAGE-SPEC.md) for the central working rules and the [Unified Language and Multi-Backend Architecture](docs/UNIFIED-ARCHITECTURE.md) for the shared ES/EN front end, hosted and embedded C11 targets, Verilog generation, circuit simulation, source-preserving language swap, and `dual` CLI. Also see [design principles](docs/DUAL-DESIGN.md), [initial syntax subset](docs/SYNTAX.md), [compiler architecture history](docs/ARCHITECTURE.md), and [roadmap](docs/ROADMAP.md).
 
 ## Build philosophy
 
