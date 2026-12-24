@@ -161,5 +161,5 @@ Tests must cover:
 
 ## 8. Current implementation boundary
 
-The bootstrap compiler currently has an ASCII-oriented lexer, a small keyword set and decimal integer literals. The standalone source module validates UTF-8 and maps byte offsets to line/scalar columns, but is not integrated into the lexer. Unicode identifiers, normalization, Unicode operator aliases, expanded numeric literals, strings and character literals remain unimplemented.
+The bootstrap compiler still uses its original ASCII-oriented lexer. A separate experimental lexer module now exists in `compiler/lexer.c` and exposes UTF-8 scalar decoding, byte spans, line/column positions, ASCII identifiers, numeric token scanning (bases, separators, decimal fractions/exponents and retained suffix text), quoted string/character tokens, line comments, and longest-match ASCII operators/punctuation. It is not yet connected to the parser or CLI. Unicode scalar values are accepted in comments and quoted literals, but Unicode identifiers are deliberately rejected until real pinned XID/NFC tables are vendored. The module does not yet validate escape semantics or numeric suffix/type ranges. Unicode normalization, Unicode operator aliases, full lexical conformance and parser integration remain unimplemented.
 
