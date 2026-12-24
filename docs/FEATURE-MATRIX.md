@@ -13,7 +13,7 @@ Legend:
 
 | Component / feature | Current state | Evidence / limitation |
 |---|---|---|
-| Compiler implementation | C source using standard library | `compiler/dualc.c`; monolithic prototype |
+| Compiler implementation | C source using standard library | `compiler/dualc.c`; monolithic prototype |\n| Source buffer module | Initial standalone C11 module added | `compiler/source.c/.h` validates UTF-8 and maps byte offsets to line/scalar columns; wired into `make test`, but not yet integrated into the compiler or executed in this session |
 | CLI | `check`, `run`, `build -o` | `run` executes the bundled VM; `build` writes DUAL bytecode, not C/native code |
 | Lexer | Basic ASCII identifiers, decimal integers, comments, operators | No UTF-8 identifier support; no indentation tokens; fixed token buffers |
 | Bilingual keywords | `tarea/task`, `sea/let`, `imprimir/print` | Small initial subset only |
