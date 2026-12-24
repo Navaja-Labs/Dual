@@ -34,7 +34,7 @@ Spanish and English are language vocabularies, not separate dialects. For exampl
 
 ## Project status
 
-DUAL now has an **initial executable compiler prototype (0.1)** written in ISO C11. It implements a small integer-language subset, Spanish/English keyword aliases, expression parsing, bytecode generation, and a bundled bytecode VM. This is an early vertical slice—not yet the complete language and not yet a native machine-code compiler. The exact supported subset and limitations are documented in [the initial syntax specification](docs/SYNTAX.md).
+An initial **DUAL 0.1 compiler implementation** has been added in ISO C11, along with a Makefile, example program, and integration-test script. The intended first subset includes bilingual entry-point and output keywords, integer expressions, local declarations, bytecode generation, and a bundled bytecode VM. The implementation has not yet been built and validated in this repository workflow, so it must not yet be treated as a verified release. It is an early vertical slice—not the complete language and not a native machine-code compiler. See [the initial syntax specification](docs/SYNTAX.md).
 
 Nothing should be described as implemented until it exists, is tested, and has documented behavior.
 
