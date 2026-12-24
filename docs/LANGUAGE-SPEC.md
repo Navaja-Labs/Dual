@@ -386,3 +386,8 @@ See [UNIFIED-ARCHITECTURE.md](UNIFIED-ARCHITECTURE.md) for the complete pipeline
 
 
 For the comprehensive proposed character, identifier, numeric literal and operator model, see [Universal Character and Lexical Model](UNIVERSAL-LEXICAL-MODEL.md). This proposal does not override the current implementation boundary.
+
+
+## Companion semantic dictionary
+
+The [DUAL Universal Semantics](DUAL-UNIVERSAL-SEMANTICS.md) document expands the lexical and language model into a semantic inventory of character categories, literals, bilingual keywords, types, operators, punctuation, hardware constructs, error rules, and conformance levels. It is a design draft: proposed rules are not claims of compiler support, and unresolved decisions remain explicitly listed.
