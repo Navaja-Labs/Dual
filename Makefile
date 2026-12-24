@@ -3,19 +3,26 @@ CFLAGS ?= -std=c11 -O2 -Wall -Wextra -Wpedantic
 BUILD_DIR := build
 DUAL := $(BUILD_DIR)/dual
 DUALC_COMPAT := $(BUILD_DIR)/dualc
+SOURCE_TEST := $(BUILD_DIR)/source_test
 
 .PHONY: all clean test
 all: $(DUAL) $(DUALC_COMPAT)
 
-$(DUAL): compiler/dualc.c
+$(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
+
+$(DUAL): compiler/dualc.c | $(BUILD_DIR)
 	$(CC) $(CFLAGS) $< -o $@
 
 # Temporary compatibility executable. Both names run the same bootstrap compiler.
 $(DUALC_COMPAT): $(DUAL)
 	cp $(DUAL) $(DUALC_COMPAT)
 
-test: all
+$(SOURCE_TEST): compiler/source.c compiler/source.h tests/source_test.c | $(BUILD_DIR)
+	$(CC) $(CFLAGS) -Icompiler compiler/source.c tests/source_test.c -o $@
+
+test: all $(SOURCE_TEST)
+	./$(SOURCE_TEST)
 	sh tests/run.sh ./$(DUAL)
 	sh tests/run.sh ./$(DUALC_COMPAT)
 
