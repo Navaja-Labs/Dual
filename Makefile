@@ -4,6 +4,7 @@ BUILD_DIR := build
 DUAL := $(BUILD_DIR)/dual
 DUALC_COMPAT := $(BUILD_DIR)/dualc
 SOURCE_TEST := $(BUILD_DIR)/source_test
+LEXER_TEST := $(BUILD_DIR)/lexer_test
 
 .PHONY: all clean test
 all: $(DUAL) $(DUALC_COMPAT)
@@ -21,8 +22,12 @@ $(DUALC_COMPAT): $(DUAL)
 $(SOURCE_TEST): compiler/source.c compiler/source.h tests/source_test.c | $(BUILD_DIR)
 	$(CC) $(CFLAGS) -Icompiler compiler/source.c tests/source_test.c -o $@
 
-test: all $(SOURCE_TEST)
+$(LEXER_TEST): compiler/lexer.c compiler/lexer.h compiler/source.c compiler/source.h tests/lexer_test.c | $(BUILD_DIR)
+	$(CC) $(CFLAGS) -Icompiler compiler/source.c compiler/lexer.c tests/lexer_test.c -o $@
+
+test: all $(SOURCE_TEST) $(LEXER_TEST)
 	./$(SOURCE_TEST)
+	./$(LEXER_TEST)
 	sh tests/run.sh ./$(DUAL)
 	sh tests/run.sh ./$(DUALC_COMPAT)
 
