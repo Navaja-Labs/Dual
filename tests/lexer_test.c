@@ -23,7 +23,7 @@ int main(void) {
         assert(n>12 && t[0].kind==DUAL_TOK_IDENTIFIER);
         assert(t[0].span.offset==0 && t[0].span.length==4);
         assert(errors==0);
-        assert(t[5].kind==DUAL_TOK_NUMBER);
+        { size_t i, numbers=0; for(i=0;i<n;i++) if(t[i].kind==DUAL_TOK_NUMBER) ++numbers; assert(numbers==3); }
     }
     {
         const unsigned char bad[]="0b102";
