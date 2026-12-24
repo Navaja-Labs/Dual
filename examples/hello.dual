@@ -1,0 +1,2 @@
+tarea main()
+    imprimir(1 + 2 * 3)
