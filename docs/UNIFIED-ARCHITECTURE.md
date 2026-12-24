@@ -6,14 +6,14 @@
 **CLI executable:** `dual` (the compiler driver; `dualc` may remain a compatibility alias during transition)  
 **Core policy:** one lexer, one parser, one semantic model, multiple verified backends.
 
-This document defines the architecture for one DUAL language that can express hosted software, embedded firmware, and synthesizable digital circuits. It is a design contract, not a claim that the listed targets are already implemented.
+This document defines DUAL as a general-purpose language intended for the full range of computing and software development: desktop and mobile applications, web, servers, games, AI, networking, automation, operating systems, drivers, embedded firmware, robotics, digital circuits, and future computing domains. It is a design contract, not a claim that every domain or target is already implemented.
 
 ## 1. Non-negotiable architecture
 
 1. Spanish and English are lexical aliases in one language, not dialects or separate parsers.
 2. All targets share source loading, lexing, parsing, name resolution, type checking, diagnostics, and a typed intermediate representation (TIR).
 3. Target-specific behavior is explicit in the program and target configuration. A backend must never silently reinterpret unsupported behavior.
-4. Hosted software, freestanding firmware, and synchronous digital circuits are distinct execution domains represented in the same AST/TIR.
+4. Every supported domain is represented in one language and shared AST/TIR through explicit domain constructs, effects, capabilities, and target profiles; no domain-specific dialects or unrelated frontends.
 5. The compiler core is ISO C11 and uses no third-party compiler frameworks or runtime dependencies.
 6. Builds and tests must work offline when the required local C11 bootstrap compiler and target toolchains are installed.
 7. A feature is implemented only after positive, negative, and target-specific tests pass.
@@ -25,7 +25,7 @@ This document defines the architecture for one DUAL language that can express ho
   -> source manager (UTF-8, spans, include/module graph)
   -> lexer (ES/EN alias normalization + indentation tokens)
   -> single parser
-  -> AST (software + embedded + circuit nodes)
+  -> AST (general software + systems + web + mobile + game + AI + network + embedded + circuit nodes)
   -> resolver and semantic analysis
   -> strict type/effect/capability checking
   -> typed, target-independent DUAL IR
@@ -39,7 +39,7 @@ This document defines the architecture for one DUAL language that can express ho
   -> artifact writer / optional local toolchain invocation
 ```
 
-The parser does not fork by target. It creates domain-tagged nodes; semantic analysis checks whether each node is legal for the selected target. The same source can contain hosted functions, embedded functions, and circuit declarations, but a build selects a root/entry domain and rejects incompatible dependencies.
+The parser does not fork by target or application domain. It creates domain-tagged nodes; semantic analysis checks whether each node is legal for the selected target. A project may combine compatible application, systems, networking, AI, embedded, and circuit components, while each build selects an entry point and target profile and rejects incompatible dependencies. Interoperability between domains must be explicit and type/effect checked.
 
 ## 3. Front end and bilingual vocabulary
 
@@ -194,6 +194,29 @@ The Verilog backend must:
 Important distinction: generating portable C11 is not the same as producing a native executable or flashed firmware. Toolchain invocation is an explicit driver step and reports the exact missing local tool. The compiler must not claim that firmware was built or flashed when it only emitted C.
 
 The C11 backend is a deliberate portable code-generation route requested for this architecture. It does not change the requirement that the DUAL compiler itself is built in ISO C11 without third-party dependencies. It also does not authorize GCC/Clang as an undisclosed backend: the chosen local C compiler is an explicit target tool used to compile emitted C.
+
+## 8.1 General-purpose domain strategy
+
+DUAL is not defined as a language for only one class of machine. Its long-term scope is general-purpose computing. The following is the intended domain coverage; it is a roadmap taxonomy, not a statement of current support.
+
+| Domain family | Intended applications | Likely implementation boundary |
+|---|---|---|
+| Desktop and command-line | Native apps, utilities, developer tools | Hosted runtime and native platform integrations |
+| Mobile | Android, iOS, and other mobile platforms | Platform ABI, UI bridges, packaging and signing toolchains |
+| Web | Frontend, browser execution, WebAssembly, web services | Browser/Wasm and server targets with explicit host APIs |
+| Backend and cloud | APIs, databases, workers, distributed services | Hosted native/Wasm runtimes, networking and deployment tooling |
+| Games and graphics | Game logic, engines, rendering, audio, physics | Native runtime, graphics/audio APIs and GPU interoperability |
+| AI and data | Inference, training integrations, numerical and data pipelines | CPU/GPU/accelerator libraries through defined ABI and runtime interfaces |
+| Systems | Operating systems, kernels, drivers, filesystems, runtimes | Freestanding profiles, ABI definitions and privileged capability gates |
+| Networking and security | Protocols, clients, servers, diagnostics and security tools | Socket/device APIs, cryptographic primitives and constrained capabilities |
+| Embedded and IoT | Firmware, sensors, controllers and connected devices | Freestanding backends, HALs and locally installed vendor toolchains |
+| Robotics and automation | Control, motion, sensors and industrial interfaces | Real-time/runtime profiles and device-specific HALs |
+| Digital hardware | FPGA logic and digital circuits | Hardware IR, Verilog/SystemVerilog boundaries and simulation |
+| Scientific and high-performance computing | Numerical workloads, parallel processing and simulation | Optimized native backends and explicit accelerator interfaces |
+
+A shared language does not mean every construct runs everywhere. A browser UI, kernel interrupt handler, FPGA process, and hosted database service have fundamentally different execution and safety constraints. DUAL must express those differences explicitly and reject unsupported combinations rather than pretending one runtime fits all.
+
+The implementation order is incremental: stabilize the common frontend, type/effect model and IR; deliver a dependable hosted baseline; then add domain profiles and backends one at a time. Platform support is claimed only after conformance tests run on that platform. Interoperability, FFI and external APIs are part of the architecture, but integrations must have documented ownership, error, threading, security and ABI rules.
 
 ## 9. CLI contract
 
