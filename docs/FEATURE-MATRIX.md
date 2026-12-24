@@ -15,7 +15,8 @@ Legend:
 |---|---|---|
 | Compiler implementation | C source using standard library | `compiler/dualc.c`; monolithic prototype |\n| Source buffer module | Initial standalone C11 module added | `compiler/source.c/.h` validates UTF-8 and maps byte offsets to line/scalar columns; wired into `make test`, but not yet integrated into the compiler or executed in this session |
 | CLI | `check`, `run`, `build -o` | `run` executes the bundled VM; `build` writes DUAL bytecode, not C/native code |
-| Universal lexical model | Designed | Unicode 17.0 proposal: XID identifiers, NFC, numeric families, operator aliases, whitespace and security policy; implementation pending |\n| Lexer | Basic ASCII identifiers, decimal integers, comments, operators | No UTF-8 identifier support; no indentation tokens; fixed token buffers |
+| Universal lexical model | Designed | Unicode 17.0 proposal: XID identifiers, NFC, numeric families, operator aliases, whitespace and security policy; implementation pending |
+| Universal semantic dictionary | Designed | `docs/DUAL-UNIVERSAL-SEMANTICS.md`: proposed meaning/rules for characters, literals, keywords, types, operators, control flow, hardware and conformance; not implemented as a complete language |\n| Lexer | Basic ASCII identifiers, decimal integers, comments, operators | No UTF-8 identifier support; no indentation tokens; fixed token buffers |
 | Bilingual keywords | `tarea/task`, `sea/let`, `imprimir/print` | Small initial subset only |
 | Parser | One entry function `main()`, immutable integer locals, print, expressions | No AST; emits bytecode during parsing |
 | Types | Signed 64-bit integer values in VM | No static type system or hardware types yet |
