@@ -54,7 +54,7 @@ Nothing should be described as implemented until it exists, is tested, and has d
 12. Hardware, embedded, firmware, and kernel-facing capabilities.
 13. Optimization, security review, conformance tests, and documentation.
 
-See [the design specification](docs/DUAL-DESIGN.md), [compiler architecture](docs/ARCHITECTURE.md), and [roadmap](docs/ROADMAP.md).
+Read the [DUAL Core Language Specification](docs/LANGUAGE-SPEC.md) for the central working rules. Also see [design principles](docs/DUAL-DESIGN.md), [initial syntax subset](docs/SYNTAX.md), [compiler architecture](docs/ARCHITECTURE.md), and [roadmap](docs/ROADMAP.md).
 
 ## Build philosophy
 
