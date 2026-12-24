@@ -70,10 +70,7 @@ Before syntax is finalized, examples must cover:
 
 ## 5. Required decisions before grammar freeze
 
-1. Does `=:` mean equality comparison, assignment, or something else?
-2. Should `-` retain conventional subtraction, or should DUAL assign it the division meaning suggested by the project owner? If it means division, what symbol represents subtraction?
-3. Should `/` also mean division, or should division use only `-`?
-4. Which symbols are overloadable, and which are reserved by the language?
-5. What is the final precedence and associativity table?
+1. Which symbols are overloadable, and which are reserved by the language?
+2. What is the final precedence and associativity table?
 
 The meanings of `+`, `-`, `*`, `/`, `%`, and `=` above are accepted design decisions. `=` is equality, not assignment. Assignment syntax and other operator rules remain open until specified and tested.
