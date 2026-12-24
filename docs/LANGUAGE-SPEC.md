@@ -325,3 +325,61 @@ The next implementation work must be driven by this document and its conformance
 8. Define the first native target, ABI, object format, and executable strategy.
 
 Until these decisions are reviewed and conformance-tested, this document remains a design draft.
+
+
+## 15. Unified embedded and circuit language profile (proposed)
+
+This section extends the core vocabulary with embedded-programming and digital-circuit constructs. It is a design proposal; none of these constructs is considered implemented until the compiler and target tests support it. The shared lexer maps every Spanish/English pair to one canonical token before the single parser runs.
+
+| Spanish spelling | English spelling | Canonical construct |
+|---|---|---|
+| `tarea` | `task` | Function/task |
+| `si` | `if` | Conditional |
+| `sino` | `else` | Alternative |
+| `repetir` | `repeat` | Repetition construct; exact form must be frozen before implementation |
+| `mientras` | `while` | Conditional loop |
+| `imprimir` | `print` | Hosted output |
+| `devolver` | `return` | Return |
+| `o_si_falla` | `or_fail` | Failure propagation; exact result/error semantics pending |
+| `pin` | `pin` | Pin declaration/reference |
+| `entrada` | `input` | Input direction |
+| `salida` | `output` | Output direction |
+| `encender` | `on` | Logical high/asserted state |
+| `apagar` | `off` | Logical low/deasserted state |
+| `esperar` | `wait` | Embedded delay |
+| `al_cambiar` | `on_change` | Pin-change event |
+| `leer_analogico` | `read_analog` | ADC read |
+| `filtro` | `debounce` | Debounce/filter configuration |
+| `circuito` | `circuit` | Synthesizable circuit declaration |
+| `reloj` | `clock` | Clock signal |
+| `reiniciar` | `reset` | Reset signal |
+| `al_subir` | `on_rise` | Rising-edge process |
+| `al_bajar` | `on_fall` | Falling-edge process |
+
+The words `on` and `off` are reserved keywords in the English vocabulary. They are not ordinary identifiers. Pin state and direction are typed values/constructs, not arbitrary strings.
+
+### 15.1 Hardware-safe types
+
+The proposed hardware profile adds:
+- `bit`: one logical bit.
+- `bits[N]`: an exact-width bit vector; `N` is a positive compile-time constant.
+- `u8`, `u16`, `u32`: unsigned integers with exactly the named width.
+- `texto/text` and `numero/number`: hosted-software types, not implicit hardware storage types.
+
+The exact maximum supported `N`, signed fixed-width types, bit-vector arithmetic, overflow behavior, slicing, concatenation, and conversion rules remain to be specified. A backend must never silently truncate or widen a hardware value.
+
+### 15.2 Execution domains and restrictions
+
+DUAL has one source language and three explicit execution domains: hosted software, embedded firmware, and synthesizable circuits. The type/effect checker identifies allocation, IO, volatile access, blocking, clocked state, unsafe operations, and failure propagation.
+
+Dynamic allocation and dynamically sized strings are forbidden in circuit declarations and in the initial freestanding embedded profile. Circuit code must have statically bounded storage and execution. Hosted-only operations such as general console output, filesystem access, and process creation are rejected in firmware/circuit code unless a target-specific interface is explicitly defined.
+
+Pin and memory-mapped register reads/writes are volatile effects. The embedded C backend must emit C11 `volatile` accesses for the exact hardware access expressions. This requirement does not replace atomic operations, memory barriers, or interrupt synchronization.
+
+### 15.3 Layout, parsing, and target selection
+
+All three domains use the same indentation-sensitive lexer and parser. The lexer emits layout tokens and preserves original source spans and trivia. The AST distinguishes ordinary functions, embedded pin/event constructs, and circuit/clocked-process constructs. Semantic analysis and target lowering—not separate parsers—enforce domain restrictions.
+
+A target build selects `pc`, `esp32`, `avr`, `rp2040`, or `verilog`. Unsupported constructs are compile-time errors. A mixed source file is permitted, but only code reachable from the selected entry/domain is lowered; cross-domain calls require an explicitly defined interface and cannot be inferred.
+
+See [UNIFIED-ARCHITECTURE.md](UNIFIED-ARCHITECTURE.md) for the complete pipeline, target profiles, CLI contract, simulator model, source-preserving `swap`, and outstanding design decisions.
