@@ -1,6 +1,6 @@
 # DUAL — Compiler and Toolchain Architecture
 
-**Status:** Initial architecture proposal  
+**Status:** Legacy baseline; superseded by [Unified Language and Multi-Backend Architecture](UNIFIED-ARCHITECTURE.md)  
 **Implementation language:** ISO C11  
 **Compiler:** `dualc`
 
@@ -145,3 +145,6 @@ The initial target's object format, relocation handling, system ABI, and linking
 10. Fuzzing and security tests for untrusted source and binary input.
 
 No backend is considered usable based only on emitting bytes; generated programs must be executed or validated against target-specific tests.
+
+
+> **Architecture authority:** The unified architecture document is now the authoritative design for the single bilingual front end, hosted/embedded C11 backends, Verilog generation, circuit simulation, source-preserving language swap, and the `dual` CLI. This file is retained as historical compiler-pipeline background; resolve conflicts in favor of `UNIFIED-ARCHITECTURE.md`.
