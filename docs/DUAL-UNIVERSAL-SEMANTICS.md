@@ -77,7 +77,7 @@ Ejemplos propuestos:
 
 ```dual
 tarea calcular_total()
-    sea año = 2026
+    sea año := 2026
     sea señal = "listo"
     imprimir(año)
 ```
@@ -225,6 +225,22 @@ Cada pareja español/inglés de esta tabla representa exactamente el mismo token
 | `devolver` | `return` | Retorno desde una tarea. |
 | `o_si_falla` | `or_fail` | Propagación/manejo de fallo; contrato pendiente. |
 | `sea` | `let` | Declaración de binding local en el bootstrap actual; mutabilidad final pendiente. |
+| `variable` | `var` | Declaración mutable propuesta en LANGUAGE-SPEC; no implementada. |
+| `para` | `for` | Iteración propuesta en LANGUAGE-SPEC; no implementada. |
+| `en` | `in` | Membresía/iteración propuesta en LANGUAGE-SPEC; no implementada. |
+| `retornar` | `return` | Alias ya propuesto en LANGUAGE-SPEC; relación con `devolver` pendiente de unificar. |
+| `romper` | `break` | Salida de bucle propuesta; no implementada. |
+| `continuar` | `continue` | Continuación de bucle propuesta; no implementada. |
+| `verdadero` | `true` | Literal lógico propuesto en LANGUAGE-SPEC; no implementado. |
+| `falso` | `false` | Literal lógico propuesto en LANGUAGE-SPEC; no implementado. |
+| `nulo` | `null` | Literal de ausencia propuesto en LANGUAGE-SPEC; tipo/reglas pendientes. |
+| `usar` | `use` | Declaración de importación propuesta; gramática pendiente. |
+| `publico` | `public` | Visibilidad propuesta; no implementada. |
+| `privado` | `private` | Visibilidad propuesta; no implementada. |
+| `estructura` | `struct` | Declaración de estructura propuesta; no implementada. |
+| `enumeracion` | `enum` | Declaración de enumeración propuesta; no implementada. |
+| `seguro` | `safe` | Vocabulario reservado propuesto; forma exacta pendiente. |
+| `inseguro` | `unsafe` | Límite inseguro propuesto; gramática pendiente. |
 | `y` | `and` | Conjunción lógica. |
 | `o` | `or` | Disyunción lógica. |
 | `no` | `not` | Negación lógica. |
@@ -253,7 +269,7 @@ La palabra `pin` es un término común de hardware, sin traducción alternativa 
 
 ### 6.3 Palabras reservadas no decididas
 
-No se reservan todavía `true/false`, `verdadero/falso`, `null/none/nulo`, `async/await`, `unsafe` ni otras palabras no acordadas. Antes de reservar una palabra se debe definir su token, tipo, alcance, gramática y errores.
+La especificación `LANGUAGE-SPEC.md` ya enumera otras parejas propuestas, incluidas `verdadero/true`, `falso/false`, `nulo/null`, `variable/var`, `para/for`, `usar/use`, `estructura/struct` e `inseguro/unsafe`; se reflejan arriba para mantener un inventario común. Su presencia en una tabla de diseño no implica que el compilador las reconozca. La relación definitiva entre `devolver/return` (requisito solicitado) y `retornar/return` (forma usada en LANGUAGE-SPEC) debe resolverse antes de congelar el vocabulario. Otras palabras como `async/await` y `none` no se reservan hasta especificarlas.
 
 ## 7. Tipos
 
