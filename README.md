@@ -34,7 +34,7 @@ Spanish and English are language vocabularies, not separate dialects. For exampl
 
 ## Project status
 
-DUAL is in its **language and compiler specification phase**. The repository is being established before implementation so that syntax, semantics, safety guarantees, target support, and acceptance criteria are explicit.
+DUAL now has an **initial executable compiler prototype (0.1)** written in ISO C11. It implements a small integer-language subset, Spanish/English keyword aliases, expression parsing, bytecode generation, and a bundled bytecode VM. This is an early vertical slice—not yet the complete language and not yet a native machine-code compiler. The exact supported subset and limitations are documented in [the initial syntax specification](docs/SYNTAX.md).
 
 Nothing should be described as implemented until it exists, is tested, and has documented behavior.
 
