@@ -20,11 +20,11 @@ The following table is a starting proposal. Final precedence, associativity, ove
 | Symbol(s) | Proposed role | Notes |
 |---|---|---|
 | `+` | Addition / combine | Numeric addition; potentially defined for compatible user types. |
-| `-` | Subtraction | Conventional arithmetic meaning; user suggested division, so this needs confirmation before freezing. |
+| `-` | Subtraction | Conventional subtraction for numbers and compatible user-defined types. |
 | `*` | Multiplication | Numeric multiplication; possible explicitly defined overloads. |
 | `/` | Division | Numeric division with specified zero and overflow behavior. |
 | `%` | Remainder | Numeric remainder with defined signed-number behavior. |
-| `=:` | Equality comparison candidate | Proposed as a DUAL-specific equality spelling; must be distinguished from assignment. |
+| `=:` | Equality comparison | Compares two compatible values and produces a Boolean result; distinct from assignment. |
 | `=` | Assignment / initialization candidate | Exact declaration and reassignment rules are part of the syntax specification. |
 | `==`, `!=`, `<`, `>`, `<=`, `>=` | Comparison candidates | May coexist with bilingual comparison words if semantics are identical. |
 | `!` | Logical negation candidate | Must be distinct from any postfix or error-propagation syntax. |
@@ -76,4 +76,4 @@ Before syntax is finalized, examples must cover:
 4. Which symbols are overloadable, and which are reserved by the language?
 5. What is the final precedence and associativity table?
 
-Until these questions are resolved, this document is a design proposal, not a finalized grammar.
+The meanings of `-`, `/`, and `=:` above are accepted design decisions. Other operator rules and the grammar remain proposals until specified and tested.
