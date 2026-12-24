@@ -78,4 +78,4 @@ Platform-specific functionality will be exposed through explicit target interfac
 
 ## Implementation status
 
-See [Feature and Implementation Status](docs/FEATURE-MATRIX.md) for an honest feature-by-feature distinction between implemented prototype behavior, designed capabilities, and future proposals. The current bootstrap compiler can be built as `build/dual`; `build/dualc` remains a temporary compatibility alias. The `dual` executable currently supports only the initial bytecode/VM subset and does **not** yet provide the documented C11, firmware, Verilog, simulation, or source-swap pipelines.
+See [Feature and Implementation Status](docs/FEATURE-MATRIX.md) · [General-purpose domain scope](docs/DOMAIN-MATRIX.md) for an honest feature-by-feature distinction between implemented prototype behavior, designed capabilities, and future proposals. The current bootstrap compiler can be built as `build/dual`; `build/dualc` remains a temporary compatibility alias. The `dual` executable currently supports only the initial bytecode/VM subset and does **not** yet provide the documented C11, firmware, Verilog, simulation, or source-swap pipelines.
