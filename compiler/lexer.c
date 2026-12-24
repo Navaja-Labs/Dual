@@ -38,6 +38,13 @@ static void advance_ascii(DualLexer *l) {
         ++l->line; l->column=1;
     } else ++l->column;
 }
+static void advance_scalar(DualLexer *l) {
+    uint32_t cp; size_t width;
+    if (dual_utf8_decode(l->source->bytes+l->offset,
+                         l->source->length-l->offset,&cp,&width)) {
+        l->offset+=width; ++l->column;
+    } else { ++l->offset; ++l->column; ++l->errors; }
+}
 static int ident_start(unsigned char c) {
     return (c>='A'&&c<='Z')||(c>='a'&&c<='z')||c=='_';
 }
@@ -154,12 +161,18 @@ int dual_lexer_next(DualLexer *l, DualToken *t) {
             }
         } else if(is_op(c)) {
             advance_ascii(l);
-            if((c==':'&&peek(l,0)=='=')||(c=='<'&&(peek(l,0)=='='||peek(l,0)=='<'))||
+            if((c==':'&&peek(l,0)=='=')||(c==':'&&peek(l,0)==':')||
+               (c=='<'&&(peek(l,0)=='='||peek(l,0)=='<'||peek(l,0)=='-'))||
                (c=='>'&&(peek(l,0)=='='||peek(l,0)=='>'))||
                (c=='!'&&peek(l,0)=='=')||(c=='='&&(peek(l,0)=='='||peek(l,0)=='>'))||
                ((c=='-'||c=='<')&&peek(l,0)=='>')||(c=='&'&&peek(l,0)=='&')||(c=='|'&&peek(l,0)=='|')) advance_ascii(l);
             t->kind=DUAL_TOK_OPERATOR;
-        } else if(is_punct(c)) { advance_ascii(l); t->kind=DUAL_TOK_PUNCTUATION; }
+        } else if(is_punct(c)) {
+            advance_ascii(l);
+            if(c=='.'&&peek(l,0)=='.') { advance_ascii(l); if(peek(l,0)=='.') advance_ascii(l); }
+            else if(c=='?'&&(peek(l,0)=='?'||peek(l,0)=='.')) advance_ascii(l);
+            t->kind=DUAL_TOK_PUNCTUATION;
+        }
         else { advance_ascii(l); ++l->errors; t->kind=DUAL_TOK_ERROR; }
         t->span.offset=b;t->span.length=l->offset-b;t->line=ln;t->column=cl;return 1;
     }
