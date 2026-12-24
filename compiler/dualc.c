@@ -85,7 +85,7 @@ static void lex(const char *s) {
             char q[3]={s[i],s[i+1],0}; add_token(T_ID,q,2,line,cc,0);i+=2;col+=2;continue;
         }
         if (strchr("()+-*/%;",s[i])) { add_token((TokenKind)(unsigned char)s[i],s+i,1,line,cc,0);i++;col++;continue; }
-        if (s[i]=='=') { add_token(T_ID,"=",1,line,cc,0);i++;col++;continue; }
+        if (s[i]=='=' || s[i]=='<' || s[i]=='>') { add_token(T_ID,s+i,1,line,cc,0);i++;col++;continue; }
         diagnostic(line,cc,"caracter no reconocido"); i++;col++;
     }
     add_token(T_EOF,"",0,line,col,0);
