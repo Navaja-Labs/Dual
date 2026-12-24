@@ -86,7 +86,8 @@ static int scan_quoted(DualLexer *l, DualToken *t, unsigned char quote) {
         } else {
             uint32_t cp; size_t w;
             if(!dual_utf8_decode(l->source->bytes+l->offset,l->source->length-l->offset,&cp,&w)) {
-                ++l->errors; t->kind=DUAL_TOK_ERROR; goto done;
+                ++l->errors; ++l->offset; ++l->column;
+                t->kind=DUAL_TOK_ERROR; goto done;
             }
             l->offset+=w; ++l->column;
         }
