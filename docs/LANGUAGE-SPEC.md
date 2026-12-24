@@ -383,3 +383,6 @@ All three domains use the same indentation-sensitive lexer and parser. The lexer
 A target build selects `pc`, `esp32`, `avr`, `rp2040`, or `verilog`. Unsupported constructs are compile-time errors. A mixed source file is permitted, but only code reachable from the selected entry/domain is lowered; cross-domain calls require an explicitly defined interface and cannot be inferred.
 
 See [UNIFIED-ARCHITECTURE.md](UNIFIED-ARCHITECTURE.md) for the complete pipeline, target profiles, CLI contract, simulator model, source-preserving `swap`, and outstanding design decisions.
+
+
+For the comprehensive proposed character, identifier, numeric literal and operator model, see [Universal Character and Lexical Model](UNIVERSAL-LEXICAL-MODEL.md). This proposal does not override the current implementation boundary.
