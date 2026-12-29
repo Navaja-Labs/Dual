@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <limits.h>
+#include <errno.h>
 
 static const unsigned char *bytes(const DualParser *p, DualToken t) {
     return p->source->bytes + t.span.offset;
@@ -26,7 +27,7 @@ static int accept_kind(DualParser *p, DualTokenKind kind) {
     return 1;
 }
 static int accept_text(DualParser *p, const char *s) {
-    if (cur(p)->kind != DUAL_TOK_IDENTIFIER || !is_text(p,s)) return 0;
+    if (cur(p)->kind == DUAL_TOK_EOF || cur(p)->kind == DUAL_TOK_NEWLINE || !is_text(p,s)) return 0;
     ++p->position;
     return 1;
 }
@@ -82,8 +83,8 @@ static int parse_primary(DualParser *p) {
         if(strchr(tmp,'.')||strchr(tmp,'e')||strchr(tmp,'E')||
            (tmp[0]=='0'&&(tmp[1]=='x'||tmp[1]=='X'||tmp[1]=='b'||tmp[1]=='B'||tmp[1]=='o'||tmp[1]=='O'))||
            strchr(tmp,'_')) { fail(p,"initial parser accepts decimal integer literals only"); return -1; }
-        value=strtoll(tmp,&end,10);
-        if(*end||end==tmp||value<0) { fail(p,"invalid or out-of-range decimal integer"); return -1; }
+        errno=0; value=strtoll(tmp,&end,10);
+        if(errno==ERANGE||*end||end==tmp||value<0) { fail(p,"invalid or out-of-range decimal integer"); return -1; }
         ++p->position;
         node=new_node(p,DUAL_AST_INTEGER,t.span);
         if(node>=0)p->ast.nodes[node].integer=(int64_t)value;
