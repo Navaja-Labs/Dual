@@ -19,6 +19,18 @@ int main(void) {
     const char *bad_stmt="task main()\n    if true\n";
     assert(parse(valid_es,&p)); assert(p.ast.root>=0);
     assert(p.ast.node_count>=8);
+    {
+        int task=p.ast.nodes[p.ast.root].first_child;
+        int let_node=p.ast.nodes[task].first_child;
+        int name_node=p.ast.nodes[let_node].first_child;
+        int expression=p.ast.nodes[name_node].next_sibling;
+        int right=p.ast.nodes[expression].first_child;
+        int product=p.ast.nodes[right].next_sibling;
+        assert(p.ast.nodes[expression].kind==DUAL_AST_BINARY);
+        assert(strcmp(p.ast.nodes[expression].op,"+")==0);
+        assert(p.ast.nodes[product].kind==DUAL_AST_BINARY);
+        assert(strcmp(p.ast.nodes[product].op,"*")==0);
+    }
     assert(parse(valid_en,&p));
     assert(parse(valid_mix,&p));
     assert(!parse(bad_missing,&p));
