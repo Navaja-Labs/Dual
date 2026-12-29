@@ -92,7 +92,7 @@ Reserved punctuation such as `??`, `?.`, `->`, `=>`, `@`, and `#` has no grammar
 ```ebnf
 CompilationUnit = { Newline }, [ Module ], { Newline }, EOF ;
 Module         = { ImportDecl, { Newline } },
-                 { Visibility, Declaration, { Newline } } ;
+                 { [Visibility], Declaration, { Newline } } ;
 
 ImportDecl     = USE, StringLiteral ;
 Visibility     = PUBLIC | PRIVATE ;
