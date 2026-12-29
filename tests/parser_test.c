@@ -17,6 +17,7 @@ int main(void) {
     const char *bad_missing="task main(\n";
     const char *bad_expr="task main()\n    let x := 2 +\n";
     const char *bad_stmt="task main()\n    if true\n";
+    const char *bad_chain="task main()\n    let x := 1 < 2 < 3\n";
     assert(parse(valid_es,&p)); assert(p.ast.root>=0);
     assert(p.ast.node_count>=8);
     {
@@ -36,6 +37,7 @@ int main(void) {
     assert(!parse(bad_missing,&p));
     assert(!parse(bad_expr,&p));
     assert(!parse(bad_stmt,&p));
+    assert(!parse(bad_chain,&p));
     puts("parser tests: ok");
     return 0;
 }
