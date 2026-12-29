@@ -391,3 +391,8 @@ For the comprehensive proposed character, identifier, numeric literal and operat
 ## Companion semantic dictionary
 
 The [DUAL Universal Semantics](DUAL-UNIVERSAL-SEMANTICS.md) document expands the lexical and language model into a semantic inventory of character categories, literals, bilingual keywords, types, operators, punctuation, hardware constructs, error rules, and conformance levels. It is a design draft: proposed rules are not claims of compiler support, and unresolved decisions remain explicitly listed.
+
+
+## Formal grammar
+
+The formal EBNF and the exact boundary between the proposed complete surface grammar and the experimental parser subset are maintained in [GRAMMAR.md](GRAMMAR.md). The current recursive-descent parser is an independent AST-building milestone and is not yet connected to the bootstrap CLI.
