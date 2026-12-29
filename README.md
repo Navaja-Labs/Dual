@@ -82,5 +82,6 @@ See [Feature and Implementation Status](docs/FEATURE-MATRIX.md) · [General-purp
 
 
 ### Language design
+- [Formal grammar](docs/GRAMMAR.md) — EBNF grammar, layout rules, expression precedence and parser conformance boundary.
 - [Universal character and lexical model](docs/UNIVERSAL-LEXICAL-MODEL.md) — Unicode, identifiers, numbers, symbols and lexical conformance.
 - [DUAL Universal Semantics](docs/DUAL-UNIVERSAL-SEMANTICS.md) — semantic dictionary for characters, tokens, numbers, keywords, types, operators, errors and hardware profiles.
