@@ -114,10 +114,13 @@ static int parse_primary(DualParser *p) {
 }
 static int parse_expression(DualParser *p,int min_precedence) {
     int left=parse_primary(p);
+    int saw_comparison=0;
     while(!p->errors) {
         int prec=precedence(p), op_node;
         DualToken op;
         if(prec<min_precedence)break;
+        if(prec==10 && saw_comparison) { fail(p,"chained comparisons are not allowed"); return -1; }
+        if(prec==10) saw_comparison=1;
         op=*cur(p); ++p->position;
         {
             int right=parse_expression(p,prec+1);
